@@ -5,19 +5,19 @@
 
 using namespace std;
 
-void copy_matrix_arr(int len, const Matrix* source, Matrix* target) {
+void copyMatrixArr(int len, const Matrix* source, Matrix* target) {
     for (int i = 0; i < len; i++) {
         target[i] = source[i];
     }
 }
 
 
-MataMvidia::MataMvidia(std::string name, std::string creator, const Matrix* frames, const int length) {
+MataMvidia::MataMvidia(string name, string creator, const Matrix* frames, const int length) {
     this->name = name;
     this->creator = creator;
     this->length = length;
     this->frames = new Matrix[sizeof(Matrix*) * length];
-    copy_matrix_arr(length, frames, this->frames);
+    copyMatrixArr(length, frames, this->frames);
 }
 
 MataMvidia::MataMvidia() {
@@ -33,8 +33,9 @@ MataMvidia::MataMvidia(const MataMvidia &other) {
     length = other.length;
     if (other.frames != nullptr) {
         frames = new Matrix[sizeof(Matrix*) * length];
-        copy_matrix_arr(length, other.frames, frames);
-    } else {
+        copyMatrixArr(length, other.frames, frames);
+    }
+    else {
         frames = nullptr;
     }
 }
@@ -58,23 +59,23 @@ Matrix& MataMvidia::operator[](int i)  {
     return frames[i];
 }
 MataMvidia& MataMvidia::operator+=(MataMvidia &next)  {
-    Matrix* n_frames = new Matrix[sizeof(Matrix) * (length + next.length)];
-    copy_matrix_arr(length, frames, n_frames);
-    copy_matrix_arr(next.length, next.frames, n_frames + length);
+    Matrix* newFrames = new Matrix[sizeof(Matrix) * (length + next.length)];
+    copyMatrixArr(length, frames, newFrames);
+    copyMatrixArr(next.length, next.frames, newFrames + length);
     length += next.length;
     Matrix* tmp = frames;
-    frames = n_frames;
+    frames = newFrames;
     delete[] tmp;
     return *this;
 }
 
 MataMvidia& MataMvidia::operator+=(Matrix &frame) {
     length += 1;
-    Matrix* n_frames = new Matrix[sizeof(Matrix) * length];
-    copy_matrix_arr(length - 1, frames, n_frames);
-    n_frames[length - 1] = frame;
+    Matrix* newFrames = new Matrix[sizeof(Matrix) * length];
+    copyMatrixArr(length - 1, frames, newFrames);
+    newFrames[length - 1] = frame;
     Matrix* tmp = frames;
-    frames = n_frames;
+    frames = newFrames;
     delete[] tmp;
     return *this;
 }
